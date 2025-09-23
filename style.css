@@ -34,6 +34,8 @@ header h1 {
   margin: 12px 0 8px 0;
   font-size: 2.2rem;
   letter-spacing: 1px;
+  text-align: center; /* Always center the title */
+  width: 100%;
 }
 
 header p {
@@ -41,6 +43,8 @@ header p {
   max-width: 500px;
   font-size: 1.1rem;
   color: #e6f1fa;
+  /* For better contrast, use a slightly darker shade */
+  color: #dbefff;
 }
 
 /* Timeline section spacing */
@@ -63,11 +67,11 @@ section {
 .timeline-card {
   min-width: 260px;
   max-width: 320px;
-  min-height: 240px;
+  min-height: 280px; /* Increased height for button visibility */
   /* Use background image set by JS, don't override on hover */
   background: var(--intel-white);
   border-radius: 12px;
-  padding: 32px 18px 22px 18px;
+  padding: 32px 18px 32px 18px; /* More bottom padding for the button */
   box-shadow: var(--intel-shadow);
   border: 2px solid var(--intel-blue);
   flex-shrink: 0;
@@ -129,6 +133,7 @@ section {
   position: absolute;
   left: 0; right: 0; bottom: 0;
   padding: 18px;
+  padding-bottom: 40px; /* More space at the bottom for the button */
   background: rgba(0, 49, 113, 0.85);
   color: #fff;
   border-radius: 0 0 12px 12px;
@@ -151,6 +156,18 @@ section {
   /* Don't override background image */
   box-shadow: 0 4px 16px rgba(0, 113, 197, 0.15);
   border-color: var(--intel-dark-blue);
+}
+
+/* 2006 timeline card: move button up and make text slightly smaller */
+.timeline-card:nth-child(5) .timeline-details p {
+  font-size: 0.97rem; /* Slightly smaller text for 2006 card */
+}
+
+.timeline-card:nth-child(5) .timeline-details button {
+  margin-top: 8px;
+  margin-bottom: 8px;
+  position: relative;
+  top: -20px; /* Move button up more */
 }
 
 /* Responsive: Stack cards vertically on small screens */
@@ -178,3 +195,93 @@ body > p {
 }
 
 /* Set background image using data-img attribute (beginner-friendly JS below) */
+
+/* Subscription form styles */
+.subscribe-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--intel-white);
+  border: 2px solid var(--intel-blue);
+  border-radius: 10px;
+  padding: 18px 12px;
+  max-width: 340px;
+  margin: 32px auto 16px auto;
+  box-shadow: var(--intel-shadow);
+}
+
+.subscribe-form label {
+  font-size: 1.1rem;
+  color: #003c71; /* Use darkest blue for best contrast */
+  margin-bottom: 10px;
+}
+
+.subscribe-form input[type="email"] {
+  padding: 8px;
+  border: 1.5px solid #003c71;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  width: 90%;
+  font-size: 1rem;
+}
+
+.subscribe-form button {
+  background: #005fa3; /* Slightly darker blue for better contrast */
+  color: var(--intel-white);
+  border: none;
+  border-radius: 5px;
+  padding: 8px 18px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: 8px;
+  transition: background 0.2s;
+  outline: none;
+}
+
+.subscribe-form button:focus {
+  outline: 2px solid #ffb300; /* High-contrast focus indicator */
+  outline-offset: 2px;
+}
+
+.subscribe-form button:hover {
+  background: var(--intel-dark-blue);
+}
+
+#subscribe-msg {
+  color: green;
+  font-size: 1rem;
+  margin-top: 4px;
+}
+
+/* Footer styles */
+footer {
+  background: #003c71; /* Use darkest blue for best contrast */
+  color: #fff;
+  text-align: center;
+  padding: 16px 0 12px 0;
+  margin-top: 24px;
+  font-size: 1rem;
+}
+
+/* RTL support for form and footer */
+html[dir="rtl"] .subscribe-form,
+html[dir="rtl"] footer {
+  text-align: right;
+  direction: rtl;
+}
+
+html[dir="rtl"] .subscribe-form {
+  align-items: flex-end;
+}
+
+html[dir="rtl"] .subscribe-form input[type="email"] {
+  text-align: right;
+}
+
+/* Make carousel images the same size for seamless transitions */
+.carousel-img-fixed {
+  width: 100%;
+  height: 320px; /* Set a fixed height for all carousel images */
+  object-fit: cover; /* Ensures the image covers the area without distortion */
+  object-position: center;
+}
