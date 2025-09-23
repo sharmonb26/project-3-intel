@@ -1,24 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Set lang from localStorage before anything else loads -->
+  <script>
+    var savedLang = localStorage.getItem('siteLang');
+    if (savedLang) {
+      document.documentElement.lang = savedLang;
+    }
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Intel: Sustainability Through the Ages</title>
   <link rel="stylesheet" href="style.css" />
+  <!-- Add Bootstrap CSS and Bootstrap Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 </head>
 <body>
+  <!-- Language Switcher -->
+  <div style="text-align:center; margin-top: 16px;">
+    <label for="lang-switch">Language: </label>
+    <select id="lang-switch">
+      <option value="en">English</option>
+      <option value="ar">العربية (Arabic)</option>
+      <option value="ur">اردو (Urdu)</option>
+      <option value="es">Español (Spanish)</option>
+    </select>
+  </div>
 
   <!-- Header / Hero Section -->
   <header>
     <div>
-      <!-- Ask Copilot to teach you about `.svg`. 🙂 You'll need to resize the logo with CSS. -->
-      <img src="img/intel-header-logo.svg" alt="Intel Logo" />
-      <!-- Main Heading -->
+      <!-- Improved alt text for accessibility -->
+      <img src="img/intel-header-logo.svg" alt="Intel logo, navigation to homepage" />
       <h1>
+        <i class="bi bi-globe-americas" aria-hidden="true"></i>
         Sustainability Through the Ages
       </h1>
-
-      <!-- Subheading / Description -->
       <p>
         Explore Intel's journey through time, discovering how our commitment
         to innovation has shaped a more sustainable future for technology 
@@ -29,63 +47,67 @@
 
   <!-- Timeline Cards Section -->
   <section>
-    <!-- Timeline container for horizontal/vertical scroll -->
-    <div class="timeline">
+    <!-- Bootstrap responsive grid for timeline cards -->
+    <div class="timeline row justify-content-center gx-3 gy-4">
       <!-- Card 1: 1968 -->
-      <div class="timeline-card" data-img="img/1.jpg">
-        <h2>1968</h2>
-        <h3>Intel Founded</h3>
+      <div class="timeline-card col-12 col-sm-6 col-md-4 col-lg-3" data-img="img/1.jpg">
+        <h2><i class="bi bi-calendar2-week" aria-hidden="true"></i> 1968</h2>
+        <h3><i class="bi bi-building" aria-hidden="true"></i> Intel Founded</h3>
         <div class="timeline-details">
           <p>
             Robert Noyce and Gordon Moore rename the newly formed company 
             NM Electronics to Intel Corporation, laying the foundation for 
             decades of technological innovation.
           </p>
+          <button type="button" class="btn btn-primary">Learn More!</button>
         </div>
       </div>
 
       <!-- Card 2: 1971 -->
-      <div class="timeline-card" data-img="img/2.jpg">
-        <h2>1971</h2>
-        <h3>First Microprocessor</h3>
+      <div class="timeline-card col-12 col-sm-6 col-md-4 col-lg-3" data-img="img/2.jpg">
+        <h2><i class="bi bi-calendar2-week" aria-hidden="true"></i> 1971</h2>
+        <h3><i class="bi bi-cpu" aria-hidden="true"></i> First Microprocessor</h3>
         <div class="timeline-details">
           <p>
             Intel debuts the 4004, the world's first commercial microprocessor, 
             igniting the microprocessor revolution and propelling the future 
             of computing devices.
           </p>
+          <button type="button" class="btn btn-primary">Learn More!</button>
         </div>
       </div>
 
       <!-- Card 3: 1978 -->
-      <div class="timeline-card" data-img="https://upload.wikimedia.org/wikipedia/commons/1/13/2200_Mission_College_Boulevard.jpg">
-        <h2>1978</h2>
-        <h3>8086 Processor</h3>
+      <div class="timeline-card col-12 col-sm-6 col-md-4 col-lg-3" data-img="https://upload.wikimedia.org/wikipedia/commons/1/13/2200_Mission_College_Boulevard.jpg">
+        <h2><i class="bi bi-calendar2-week" aria-hidden="true"></i> 1978</h2>
+        <h3><i class="bi bi-cpu" aria-hidden="true"></i> 8086 Processor</h3>
         <div class="timeline-details">
           <p>
             Launch of the 8086 processor, establishing the x86 architecture 
             that drives countless PCs and servers in the modern era.
           </p>
+          <button type="button" class="btn btn-primary">Learn More!</button>
         </div>
       </div>
 
       <!-- Card 4: 1985 -->
-      <div class="timeline-card" data-img="img/4.jpg">
-        <h2>1985</h2>
-        <h3>386 Processor</h3>
+      <div class="timeline-card col-12 col-sm-6 col-md-4 col-lg-3" data-img="img/4.jpg">
+        <h2><i class="bi bi-calendar2-week" aria-hidden="true"></i> 1985</h2>
+        <h3><i class="bi bi-cpu" aria-hidden="true"></i> 386 Processor</h3>
         <div class="timeline-details">
           <p>
             Intel introduces the 386 processor with 32-bit architecture, 
             ushering in a new era of performance and multitasking for 
             personal computers.
           </p>
+          <button type="button" class="btn btn-primary">Learn More!</button>
         </div>
       </div>
 
       <!-- Card 5: 2006 -->
-      <div class="timeline-card" data-img="https://upload.wikimedia.org/wikipedia/commons/d/d0/Intel_factory%2C_Kiryat_Gat_industry_zone.jpg">
-        <h2>2006</h2>
-        <h3>Peak GHG Emissions</h3>
+      <div class="timeline-card col-12 col-sm-6 col-md-4 col-lg-3" data-img="https://upload.wikimedia.org/wikipedia/commons/d/d0/Intel_factory%2C_Kiryat_Gat_industry_zone.jpg">
+        <h2><i class="bi bi-calendar2-week" aria-hidden="true"></i> 2006</h2>
+        <h3><i class="bi bi-cloud-sun" aria-hidden="true"></i> Peak GHG Emissions</h3>
         <div class="timeline-details">
           <p>
             This year marks Intel's highest annual greenhouse gas emissions 
@@ -93,63 +115,122 @@
             chemical abatement, renewable energy, and energy-efficient 
             manufacturing to reverse this trend.
           </p>
+          <button type="button" class="btn btn-primary">Learn More!</button>
         </div>
       </div>
 
       <!-- Card 6: 2020 -->
-      <div class="timeline-card" data-img="https://upload.wikimedia.org/wikipedia/commons/0/03/2023_Intel_Core_i7_8700_%282%29.jpg">
-        <h2>2020</h2>
-        <h3>RISE Strategy</h3>
+      <div class="timeline-card col-12 col-sm-6 col-md-4 col-lg-3" data-img="https://upload.wikimedia.org/wikipedia/commons/0/03/2023_Intel_Core_i7_8700_%282%29.jpg">
+        <h2><i class="bi bi-calendar2-week" aria-hidden="true"></i> 2020</h2>
+        <h3><i class="bi bi-lightbulb" aria-hidden="true"></i> RISE Strategy</h3>
         <div class="timeline-details">
           <p>
             Intel launches its RISE (Responsible, Inclusive, Sustainable, 
             Enabling) strategy and 2030 goals, aiming to drive industry-wide 
             progress on climate action, water stewardship, and waste reduction.
           </p>
+          <button type="button" class="btn btn-primary">Learn More!</button>
         </div>
       </div>
 
       <!-- Card 7: 2022 -->
-      <div class="timeline-card" data-img="https://upload.wikimedia.org/wikipedia/commons/e/e8/2023_Intel_Core_i7_8700_%283%29.jpg">
-        <h2>2022</h2>
-        <h3>Net-Zero By 2040</h3>
+      <div class="timeline-card col-12 col-sm-6 col-md-4 col-lg-3" data-img="https://upload.wikimedia.org/wikipedia/commons/e/e8/2023_Intel_Core_i7_8700_%283%29.jpg">
+        <h2><i class="bi bi-calendar2-week" aria-hidden="true"></i> 2022</h2>
+        <h3><i class="bi bi-globe2" aria-hidden="true"></i> Net-Zero By 2040</h3>
         <div class="timeline-details">
           <p>
             Intel announces its commitment to achieve net-zero greenhouse 
             gas emissions (Scope 1 and 2) across its global operations 
             by 2040, building on years of environmental initiatives.
           </p>
+          <button type="button" class="btn btn-primary">Learn More!</button>
         </div>
       </div>
 
       <!-- Card 8: 2023 -->
-      <div class="timeline-card" data-img="https://upload.wikimedia.org/wikipedia/commons/2/29/Intel_HQ.jpg">
-        <h2>2023</h2>
-        <h3>Renewable Electricity</h3>
+      <div class="timeline-card col-12 col-sm-6 col-md-4 col-lg-3" data-img="https://upload.wikimedia.org/wikipedia/commons/2/29/Intel_HQ.jpg">
+        <h2><i class="bi bi-calendar2-week" aria-hidden="true"></i> 2023</h2>
+        <h3><i class="bi bi-lightning-charge" aria-hidden="true"></i> Renewable Electricity</h3>
         <div class="timeline-details">
           <p>
             The company achieves 99% renewable electricity usage worldwide, 
             helping to drastically lower carbon emissions and driving progress 
             toward Intel's long-term sustainability goals.
           </p>
+          <button type="button" class="btn btn-primary">Learn More!</button>
         </div>
       </div>
 
       <!-- Card 9: 2024 -->
-      <div class="timeline-card" data-img="https://upload.wikimedia.org/wikipedia/commons/4/4c/Intel_Employees_at_Bowers_Campus_In_Santa_Clara.jpg">
-        <h2>2024</h2>
-        <h3>Sustainability Summit</h3>
+      <div class="timeline-card col-12 col-sm-6 col-md-4 col-lg-3" data-img="https://upload.wikimedia.org/wikipedia/commons/4/4c/Intel_Employees_at_Bowers_Campus_In_Santa_Clara.jpg">
+        <h2><i class="bi bi-calendar2-week" aria-hidden="true"></i> 2024</h2>
+        <h3><i class="bi bi-people" aria-hidden="true"></i> Sustainability Summit</h3>
         <div class="timeline-details">
           <p>
             Intel hosts its first Sustainability Summit, uniting suppliers, 
             government officials, and industry leaders to collaborate on 
             next-generation sustainable semiconductor manufacturing.
           </p>
+          <button type="button" class="btn btn-primary">Learn More!</button>
         </div>
       </div>
     </div>
   </section>
   <p>Scroll to view timeline | Hover over cards to learn more!</p>
+
+  <!-- Beginner-friendly: Custom Bootstrap carousel for Intel highlights -->
+  <div class="container my-4">
+    <!-- Carousel wrapper -->
+    <div id="intelCustomCarousel" class="carousel slide shadow rounded-3" data-bs-ride="carousel" style="max-width: 620px; margin: 0 auto;">
+      <!-- Carousel indicators -->
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#intelCustomCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Innovation"></button>
+        <button type="button" data-bs-target="#intelCustomCarousel" data-bs-slide-to="1" aria-label="and"></button>
+        <button type="button" data-bs-target="#intelCustomCarousel" data-bs-slide-to="2" aria-label="Technology"></button>
+      </div>
+      <!-- Carousel slides -->
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <!-- Beginner SVG image with text "Innovation." -->
+          <img src="data:image/svg+xml;utf8,<svg width='600' height='320' xmlns='http://www.w3.org/2000/svg'><rect width='100%25' height='100%25' fill='%230071c5'/><text x='50%25' y='50%25' font-size='40' fill='white' font-family='Arial' text-anchor='middle' alignment-baseline='middle'> Innovation.</text></svg>" class="d-block w-100 rounded-top-3 carousel-img-fixed" alt=" Innovation.">
+        </div>
+        <div class="carousel-item">
+          <!-- Beginner SVG image with text " and." -->
+          <img src="data:image/svg+xml;utf8,<svg width='600' height='320' xmlns='http://www.w3.org/2000/svg'><rect width='100%25' height='100%25' fill='%23003c71'/><text x='50%25' y='50%25' font-size='40' fill='white' font-family='Arial' text-anchor='middle' alignment-baseline='middle'>and.</text></svg>" class="d-block w-100 rounded-top-3 carousel-img-fixed" alt="and.">
+        </div>
+        <div class="carousel-item">
+          <!-- Beginner SVG image with text " Technology." -->
+          <img src="data:image/svg+xml;utf8,<svg width='600' height='320' xmlns='http://www.w3.org/2000/svg'><rect width='100%25' height='100%25' fill='%23007cba'/><text x='50%25' y='50%25' font-size='40' fill='white' font-family='Arial' text-anchor='middle' alignment-baseline='middle'> Technology.</text></svg>" class="d-block w-100 rounded-top-3 carousel-img-fixed" alt="Technology.">
+        </div>
+      </div>
+      <!-- Carousel controls -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#intelCustomCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous slide</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#intelCustomCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next slide</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Subscription Form -->
+  <section>
+    <form id="subscribe-form" class="subscribe-form">
+      <!-- Label is already associated via for="email" and id="email" -->
+      <label for="email" id="subscribe-label">Subscribe for Updates:</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" required aria-required="true" aria-label="Email address" />
+      <button type="submit" id="subscribe-btn">Subscribe</button>
+      <!-- aria-live for accessible feedback -->
+      <span id="subscribe-msg" style="display:none;" aria-live="polite"></span>
+    </form>
+  </section>
+
+  <!-- Simple Footer -->
+  <footer>
+    <p id="footer-text">© 2025 Intel Corporation. All rights reserved.</p>
+  </footer>
 
   <script>
     // Set the background image for each timeline card using its data-img attribute
@@ -159,7 +240,175 @@
         card.style.backgroundImage = 'url(' + img + ')';
       }
     });
+
+    // RTL language codes
+    var rtlLangs = ['ar', 'ur'];
+    var pageLang = document.documentElement.lang;
+
+    // Set RTL or LTR direction
+    if (rtlLangs.includes(pageLang)) {
+      document.documentElement.setAttribute('dir', 'rtl');
+    } else {
+      document.documentElement.setAttribute('dir', 'ltr');
+    }
+
+    // Language switcher logic
+    var langSwitch = document.getElementById('lang-switch');
+    if (langSwitch) {
+      langSwitch.value = pageLang;
+      langSwitch.addEventListener('change', function() {
+        if (langSwitch.value !== document.documentElement.lang) {
+          localStorage.setItem('siteLang', langSwitch.value);
+          document.documentElement.lang = langSwitch.value;
+          location.reload();
+        }
+      });
+    }
+
+    // Translations for main visible text, timeline cards, form, and footer
+    var translations = {
+      en: {
+        title: "Sustainability Through the Ages",
+        desc: "Explore Intel's journey through time, discovering how our commitment to innovation has shaped a more sustainable future for technology and our planet.",
+        instruction: "Scroll to view timeline | Hover over cards to learn more!",
+        subscribe: "Subscribe for Updates:",
+        subscribeBtn: "Subscribe",
+        subscribeMsg: "Thank you for subscribing!",
+        footer: "© 2024 Intel Corporation. All rights reserved.",
+        cards: [
+          { h3: "Intel Founded", p: "Robert Noyce and Gordon Moore rename the newly formed company NM Electronics to Intel Corporation, laying the foundation for decades of technological innovation." },
+          { h3: "First Microprocessor", p: "Intel debuts the 4004, the world's first commercial microprocessor, igniting the microprocessor revolution and propelling the future of computing devices." },
+          { h3: "8086 Processor", p: "Launch of the 8086 processor, establishing the x86 architecture that drives countless PCs and servers in the modern era." },
+          { h3: "386 Processor", p: "Intel introduces the 386 processor with 32-bit architecture, ushering in a new era of performance and multitasking for personal computers." },
+          { h3: "Peak GHG Emissions", p: "This year marks Intel's highest annual greenhouse gas emissions for operations. Over subsequent years, Intel invests heavily in chemical abatement, renewable energy, and energy-efficient manufacturing to reverse this trend." },
+          { h3: "RISE Strategy", p: "Intel launches its RISE (Responsible, Inclusive, Sustainable, Enabling) strategy and 2030 goals, aiming to drive industry-wide progress on climate action, water stewardship, and waste reduction." },
+          { h3: "Net-Zero By 2040", p: "Intel announces its commitment to achieve net-zero greenhouse gas emissions (Scope 1 and 2) across its global operations by 2040, building on years of environmental initiatives." },
+          { h3: "Renewable Electricity", p: "The company achieves 99% renewable electricity usage worldwide, helping to drastically lower carbon emissions and driving progress toward Intel's long-term sustainability goals." },
+          { h3: "Sustainability Summit", p: "Intel hosts its first Sustainability Summit, uniting suppliers, government officials, and industry leaders to collaborate on next-generation sustainable semiconductor manufacturing." }
+        ]
+      },
+      ar: {
+        title: "الاستدامة عبر العصور",
+        desc: "استكشف رحلة إنتل عبر الزمن، واكتشف كيف شكل التزامنا بالابتكار مستقبلًا أكثر استدامة للتكنولوجيا وكوكبنا.",
+        instruction: "مرر لعرض الجدول الزمني | مرر فوق البطاقات لمعرفة المزيد!",
+        subscribe: "اشترك للحصول على التحديثات:",
+        subscribeBtn: "اشترك",
+        subscribeMsg: "شكرًا لاشتراكك!",
+        footer: "© 2024 شركة إنتل. جميع الحقوق محفوظة.",
+        cards: [
+          { h3: "تأسيس إنتل", p: "روبرت نويس وجوردون مور يعيدان تسمية الشركة الجديدة من NM Electronics إلى إنتل، مما يمهد الطريق لعقود من الابتكار التكنولوجي." },
+          { h3: "أول معالج دقيق", p: "تطلق إنتل 4004، أول معالج دقيق تجاري في العالم، مما يشعل ثورة المعالجات الدقيقة ويدفع مستقبل أجهزة الحوسبة." },
+          { h3: "معالج 8086", p: "إطلاق معالج 8086، الذي أسس معمارية x86 التي تشغل العديد من أجهزة الكمبيوتر والخوادم الحديثة." },
+          { h3: "معالج 386", p: "تقدم إنتل معالج 386 بهندسة 32 بت، مما يفتح عصرًا جديدًا من الأداء وتعدد المهام لأجهزة الكمبيوتر الشخصية." },
+          { h3: "ذروة انبعاثات الغازات الدفيئة", p: "يمثل هذا العام أعلى انبعاثات سنوية للغازات الدفيئة لعمليات إنتل. في السنوات التالية، تستثمر إنتل بكثافة في تقنيات المعالجة الكيميائية والطاقة المتجددة والتصنيع الفعال للطاقة لعكس هذا الاتجاه." },
+          { h3: "استراتيجية RISE", p: "تطلق إنتل استراتيجية RISE (مسؤولة، شاملة، مستدامة، مُمَكِّنة) وأهداف 2030، بهدف دفع التقدم الصناعي في العمل المناخي، وإدارة المياه، وتقليل النفايات." },
+          { h3: "صفر انبعاثات بحلول 2040", p: "تعلن إنتل التزامها بتحقيق صافي انبعاثات غازات دفيئة صفرية (النطاق 1 و2) في عملياتها العالمية بحلول عام 2040، استنادًا إلى سنوات من المبادرات البيئية." },
+          { h3: "الكهرباء المتجددة", p: "تصل الشركة إلى استخدام 99% من الكهرباء المتجددة عالميًا، مما يساعد على خفض الانبعاثات الكربونية بشكل كبير ودفع التقدم نحو أهداف الاستدامة طويلة الأجل لإنتل." },
+          { h3: "قمة الاستدامة", p: "تستضيف إنتل أول قمة استدامة لها، وتجمع الموردين والمسؤولين الحكوميين وقادة الصناعة للتعاون في تصنيع أشباه الموصلات المستدامة للجيل القادم." }
+        ]
+      },
+      ur: {
+        title: "پائیداری وقت کے ساتھ",
+        desc: "انٹیل کے وقت کے ساتھ سفر کو دریافت کریں، اور دیکھیں کہ ہماری جدت کے عزم نے ٹیکنالوجی اور ہماری زمین کے لیے کس طرح زیادہ پائیدار مستقبل تشکیل دیا۔",
+        instruction: "ٹائم لائن دیکھنے کے لیے اسکرول کریں | مزید جاننے کے لیے کارڈز پر ہوور کریں!",
+        subscribe: "تازہ ترین معلومات کے لیے سبسکرائب کریں:",
+        subscribeBtn: "سبسکرائب کریں",
+        subscribeMsg: "سبسکرائب کرنے کا شکریہ!",
+        footer: "© 2024 انٹیل کارپوریشن۔ جملہ حقوق محفوظ ہیں۔",
+        cards: [
+          { h3: "انٹیل کی بنیاد", p: "رابرٹ نوائس اور گورڈن مور نے نئی کمپنی NM Electronics کا نام بدل کر انٹیل رکھا، جو دہائیوں کی تکنیکی جدت کی بنیاد بنا۔" },
+          { h3: "پہلا مائیکروپروسیسر", p: "انٹیل نے 4004 متعارف کرایا، دنیا کا پہلا تجارتی مائیکروپروسیسر، جس نے کمپیوٹنگ کی دنیا بدل دی۔" },
+          { h3: "8086 پروسیسر", p: "8086 پروسیسر کا آغاز، جس نے x86 آرکیٹیکچر کو قائم کیا جو آج کے کمپیوٹرز اور سرورز کو چلاتا ہے۔" },
+          { h3: "386 پروسیسر", p: "انٹیل نے 32 بٹ آرکیٹیکچر کے ساتھ 386 پروسیسر متعارف کرایا، جو ذاتی کمپیوٹرز کے لیے نئی کارکردگی اور ملٹی ٹاسکنگ لایا۔" },
+          { h3: "گرین ہاؤس گیسز کی بلند ترین سطح", p: "یہ سال انٹیل کے آپریشنز کے لیے سب سے زیادہ سالانہ گرین ہاؤس گیسز کے اخراج کا سال تھا۔ بعد میں، انٹیل نے کیمیکل ایبیٹمنٹ، قابل تجدید توانائی اور مؤثر مینوفیکچرنگ میں سرمایہ کاری کی۔" },
+          { h3: "RISE حکمت عملی", p: "انٹیل نے اپنی RISE (ذمہ دار، جامع، پائیدار، قابل) حکمت عملی اور 2030 کے اہداف کا آغاز کیا، تاکہ ماحولیاتی اقدامات، پانی کے انتظام اور فضلہ میں کمی کو فروغ دیا جا سکے۔" },
+          { h3: "2040 تک نیٹ زیرو", p: "انٹیل نے 2040 تک اپنی عالمی آپریشنز میں گرین ہاؤس گیسز کے اخراج کو صفر کرنے کا عزم کیا۔" },
+          { h3: "قابل تجدید بجلی", p: "کمپنی نے دنیا بھر میں 99% قابل تجدید بجلی کے استعمال کا ہدف حاصل کیا، جس سے کاربن کے اخراج میں نمایاں کمی آئی۔" },
+          { h3: "پائیداری سمٹ", p: "انٹیل نے اپنی پہلی پائیداری سمٹ کی میزبانی کی، جس میں سپلائرز، حکومتی عہدیداروں اور صنعت کے رہنماؤں کو اکٹھا کیا۔" }
+        ]
+      },
+      es: {
+        title: "Sostenibilidad a lo largo de los años",
+        desc: "Explora el viaje de Intel a través del tiempo y descubre cómo nuestro compromiso con la innovación ha dado forma a un futuro más sostenible para la tecnología y nuestro planeta.",
+        instruction: "Desplázate para ver la línea de tiempo | ¡Pasa el cursor sobre las tarjetas para saber más!",
+        subscribe: "Suscríbete para recibir actualizaciones:",
+        subscribeBtn: "Suscribirse",
+        subscribeMsg: "¡Gracias por suscribirte!",
+        footer: "© 2024 Intel Corporation. Todos los derechos reservados.",
+        cards: [
+          { h3: "Fundación de Intel", p: "Robert Noyce y Gordon Moore renombraron la nueva empresa NM Electronics a Intel Corporation, sentando las bases para décadas de innovación tecnológica." },
+          { h3: "Primer Microprocesador", p: "Intel presenta el 4004, el primer microprocesador comercial del mundo, iniciando la revolución de los microprocesadores y propulsando el futuro de los dispositivos informáticos." },
+          { h3: "Procesador 8086", p: "Lanzamiento del procesador 8086, estableciendo la arquitectura x86 que impulsa innumerables PCs y servidores en la era moderna." },
+          { h3: "Procesador 386", p: "Intel introduce el procesador 386 con arquitectura de 32 bits, marcando una nueva era de rendimiento y multitarea para computadoras personales." },
+          { h3: "Pico de Emisiones GEI", p: "Este año marca el mayor nivel anual de emisiones de gases de efecto invernadero de Intel. En los años siguientes, Intel invierte fuertemente en reducción química, energía renovable y fabricación eficiente." },
+          { h3: "Estrategia RISE", p: "Intel lanza su estrategia RISE (Responsable, Inclusiva, Sostenible, Facilitadora) y objetivos para 2030, impulsando el progreso en acción climática, gestión del agua y reducción de residuos." },
+          { h3: "Cero Neto para 2040", p: "Intel anuncia su compromiso de lograr emisiones netas cero de gases de efecto invernadero (alcances 1 y 2) en sus operaciones globales para 2040, basándose en años de iniciativas ambientales." },
+          { h3: "Electricidad Renovable", p: "La empresa logra un 99% de uso de electricidad renovable en todo el mundo, ayudando a reducir drásticamente las emisiones de carbono y avanzando hacia los objetivos de sostenibilidad a largo plazo de Intel." },
+          { h3: "Cumbre de Sostenibilidad", p: "Intel organiza su primera Cumbre de Sostenibilidad, reuniendo a proveedores, funcionarios gubernamentales y líderes de la industria para colaborar en la fabricación sostenible de semiconductores de próxima generación." }
+        ]
+      }
+    };
+
+    // Update visible text for selected language
+    function updateTextForLang(lang) {
+      var t = translations[lang] || translations['en'];
+      // Header
+      var h1 = document.querySelector('header h1');
+      if (h1) h1.textContent = t.title;
+      var desc = document.querySelector('header p');
+      if (desc) desc.textContent = t.desc;
+      // Instruction
+      var instr = document.querySelector('body > p');
+      if (instr) instr.textContent = t.instruction;
+      // Timeline cards
+      var cards = document.querySelectorAll('.timeline-card');
+      cards.forEach(function(card, i) {
+        var h3 = card.querySelector('h3');
+        var p = card.querySelector('.timeline-details p');
+        if (t.cards[i]) {
+          if (h3) h3.textContent = t.cards[i].h3;
+          if (p) p.textContent = t.cards[i].p;
+        }
+      });
+      // Subscription form
+      var subLabel = document.getElementById('subscribe-label');
+      if (subLabel) subLabel.textContent = t.subscribe;
+      var subBtn = document.getElementById('subscribe-btn');
+      if (subBtn) subBtn.textContent = t.subscribeBtn;
+      // Footer
+      var footer = document.getElementById('footer-text');
+      if (footer) footer.textContent = t.footer;
+    }
+
+    updateTextForLang(pageLang);
+
+    // Simple subscription form handler
+    var form = document.getElementById('subscribe-form');
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var msg = document.getElementById('subscribe-msg');
+        var lang = document.documentElement.lang;
+        var t = translations[lang] || translations['en'];
+        if (msg) {
+          msg.textContent = t.subscribeMsg;
+          msg.style.display = 'inline';
+        }
+        form.reset();
+      });
+    }
   </script>
+  <!-- Add Bootstrap JS (for responsive grid, not required for your content but for completeness) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+      });
+    }
+  </script>
+  <!-- Add Bootstrap JS (for responsive grid, not required for your content but for completeness) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
 </body>
 </html>
 
